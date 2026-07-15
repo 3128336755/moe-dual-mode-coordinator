@@ -1,3 +1,17 @@
+﻿
+> **声明 / Disclaimer**
+> 本文档由 AI（DeepSeek）辅助生成。核心思路、架构方向与技术判断均由用户提出；AI 负责整理、结构化呈现与表述优化。文中所有技术观点归用户所有。
+> This document was AI-assisted (DeepSeek). All core ideas, architectural direction, and technical judgments were proposed by the user; the AI organized, structured, and refined the presentation. All technical views belong to the user.
+
+---
+
+## 简介 / Introduction
+
+[中文] 当前 MoE（混合专家）架构的路由器基于单 token 选择专家——缺乏跨领域的语义视野。本提案提出一种**双模协调架构**：用一个蒸馏自全局大模型的小型密集协调器（~1-2B）作为中间层，负责理解语义、拆解跨域任务、匹配专家并缝合输出。协调器"会听会看，不会说不会写"——只做元知识层面的路由，不替代任何专家。文中特别提出了**专家能力自述法**：不让人类预设标签，而是让激活模式无监督聚类后从数据中涌现能力光谱；以及**大探针思想**：用段落级宽粒度探针替代 token 级细探针，让噪声在探针内部自然消解。
+
+[EN] Current MoE routers select experts per-token, lacking cross-domain semantic awareness. This proposal introduces a **Dual-Mode Coordinator Architecture**: a small dense coordinator (~1-2B), distilled from a global large model, handles semantic understanding, cross-domain task decomposition, expert matching, and output stitching. The coordinator "listens and observes, but doesn't speak or write" — it only routes, never replaces any expert. Two notable ideas: **Expert Self-Description** — instead of human-preset labels, activation patterns are clustered unsupervised, letting capability spectra emerge from data; and **Large-Probe Thinking** — using paragraph-level wide probes instead of token-level fine probes, so noise naturally cancels within the probe itself.
+
+---
 # 一种面向 MoE 大模型的语义级智能路由与跨域协调架构
 
 ## 技术路线提案
